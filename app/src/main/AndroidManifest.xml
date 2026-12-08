@@ -1,19 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+        Permissions
+        - INTERNET: the only permission. It is used for HTTPS requests to the Gemini API
+          (generativelanguage.googleapis.com) for key validation and app generation.
+        - No storage permission is needed: ZIP files are picked with the Storage Access Framework and all
+          projects live in app-private storage.
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Part 4: only used to hand a downloaded APK to the system Package Installer (the user confirms there). -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
     <application
+        android:usesCleartextTraffic="false"
+        android:name=".AiAppBuilderApp"
         android:allowBackup="false"
-        android:label="मेरा हिसाब"
-        android:icon="@android:drawable/sym_def_app_icon"
-        android:theme="@style/Theme.Hisab">
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AIAppBuilder">
+
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|uiMode|locale|layoutDirection"
-            android:windowSoftInputMode="adjustResize">
+            android:theme="@style/Theme.AIAppBuilder">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
     </application>
+
 </manifest>
